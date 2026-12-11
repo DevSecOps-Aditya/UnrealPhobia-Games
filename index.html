@@ -1,518 +1,146 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
 <title>UnrealPhobia Games</title>
-    
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
-
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
     :root {
         --green: #34ff8b;
         --bg: #050505;
         --card: rgba(255,255,255,.05);
     }
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-        background:
-            radial-gradient(circle at top, #102116 0%, #080808 45%, #050505 100%);
-        color: white;
-        font-family: 'Inter', sans-serif;
-        overflow-x: hidden;
+        background: radial-gradient(circle at top, #102116 0%, #080808 45%, #050505 100%);
+        color: white; font-family: 'Inter', sans-serif; overflow-x: hidden;
     }
-
     /* NAVBAR */
-
     .banner {
-        position: fixed;
-        top: 15px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 95%;
-        min-height: 75px;
-        padding: 0 25px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        background: rgba(0,0,0,.45);
-        border: 1px solid rgba(255,255,255,.08);
-        border-radius: 20px;
-        z-index: 1000;
+        position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+        width: 95%; min-height: 75px; padding: 0 25px;
+        display: flex; align-items: center; gap: 20px;
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px; z-index: 1000;
     }
-
-    .banner img {
-        width: 50px;
-        height: 50px;
-        object-fit: contain;
-        transition: .3s;
-        flex-shrink: 0;
-    }
-
-    .banner img:hover {
-        transform: scale(1.1);
-    }
-
-    .banner nav {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        margin-left: auto;
-    }
-
-    .banner nav a {
-        color: white;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-        white-space: nowrap;
-        transition: .3s;
-    }
-
-    .banner nav a:hover {
-        color: var(--green);
-    }
-
+    .banner img { width: 50px; height: 50px; object-fit: contain; transition: .3s; flex-shrink: 0; }
+    .banner img:hover { transform: scale(1.1); }
+    .banner nav { display: flex; align-items: center; gap: 30px; margin-left: auto; }
+    .banner nav a { color: white; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; transition: .3s; }
+    .banner nav a:hover { color: var(--green); }
+    /* HAMBURGER - ADDED ONLY FOR MOBILE */
+    .hamburger { display: none; margin-left: auto; width: 42px; height: 42px; background: rgba(52,255,139,.1); border: 1px solid rgba(52,255,139,.4); border-radius: 10px; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: var(--green); border-radius: 2px; transition: .3s; }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
     /* BUY US A COFFEE BUTTON */
-
-    .coffee-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 17px;
-        background: rgba(52,255,139,.1);
-        border: 1px solid rgba(52,255,139,.4);
-        border-radius: 12px;
-        color: var(--green);
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        white-space: nowrap;
-        transition: .3s;
-        flex-shrink: 0;
-    }
-
-    .coffee-btn:hover {
-        background: var(--green);
-        color: #050505;
-        transform: translateY(-3px);
-        box-shadow: 0 0 20px rgba(52,255,139,.25);
-    }
-
+    .coffee-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 17px; background: rgba(52,255,139,.1); border: 1px solid rgba(52,255,139,.4); border-radius: 12px; color: var(--green); text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; transition: .3s; flex-shrink: 0; }
+    .coffee-btn:hover { background: var(--green); color: #050505; transform: translateY(-3px); box-shadow: 0 0 20px rgba(52,255,139,.25); }
     /* SECTIONS */
-
-    section:not(.hero) {
-        padding: 100px 8%;
-    }
-
+    section:not(.hero) { padding: 100px 8%; }
     /* HERO */
-
-    .hero {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        min-height: 650px;
-        margin: 0;
-        padding: 0 !important;
-        overflow: hidden;
-    }
-
-    .slider-banner {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    .slider-banner::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            90deg,
-            rgba(0,0,0,.85),
-            rgba(0,0,0,.35),
-            rgba(0,0,0,.1)
-        );
-        z-index: 1;
-    }
-
-    .slider-banner img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0;
-        transition: opacity 1.2s ease;
-    }
-
-    .slider-banner img.active {
-        opacity: 1;
-    }
-
-    .hero-content {
-        position: absolute;
-        z-index: 10;
-        left: 8%;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-
-    .hero-content h1 {
-        font-family: 'Cinzel', serif;
-        font-size: clamp(3rem, 7vw, 6rem);
-        line-height: 1;
-    }
-
-    .hero-content .green {
-        color: var(--green);
-        text-shadow:
-            0 0 20px rgba(52,255,139,.7),
-            0 0 50px rgba(52,255,139,.5);
-    }
-
-    .hero-content p {
-        margin-top: 25px;
-        max-width: 600px;
-        color: #ddd;
-        font-size: 1.15rem;
-        line-height: 1.7;
-    }
-
-    .hero-buttons {
-        margin-top: 30px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .btn {
-        padding: 15px 28px;
-        border: none;
-        border-radius: 12px;
-        cursor: pointer;
-        font-family: 'Inter', sans-serif;
-        font-weight: 700;
-        transition: .3s;
-    }
-
-    .btn-primary {
-        background: var(--green);
-        color: black;
-    }
-
-    .btn-secondary {
-        background: rgba(255,255,255,.08);
-        color: white;
-        border: 1px solid rgba(255,255,255,.12);
-    }
-
-    .btn:hover {
-        transform: translateY(-4px);
-    }
-
+    .hero { position: relative; width: 100%; height: 100vh; min-height: 650px; margin: 0; padding: 0 !important; overflow: hidden; }
+    .slider-banner { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .slider-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.35), rgba(0,0,0,.1)); z-index: 1; }
+    .slider-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+    .slider-banner img.active { opacity: 1; }
+    .hero-content { position: absolute; z-index: 10; left: 8%; top: 50%; transform: translateY(-50%); }
+    .hero-content h1 { font-family: 'Cinzel', serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; }
+    .hero-content .green { color: var(--green); text-shadow: 0 0 20px rgba(52,255,139,.7), 0 0 50px rgba(52,255,139,.5); }
+    .hero-content p { margin-top: 25px; max-width: 600px; color: #ddd; font-size: 1.15rem; line-height: 1.7; }
+    .hero-buttons { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px; }
+    .btn { padding: 15px 28px; border: none; border-radius: 12px; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 700; transition: .3s; }
+    .btn-primary { background: var(--green); color: black; }
+    .btn-secondary { background: rgba(255,255,255,.08); color: white; border: 1px solid rgba(255,255,255,.12); }
+    .btn:hover { transform: translateY(-4px); }
     /* SECTION TITLES */
-
-    .section-title {
-        font-size: 3rem;
-        margin-bottom: 20px;
-        font-family: 'Cinzel', serif;
-    }
-
+    .section-title { font-size: 3rem; margin-bottom: 20px; font-family: 'Cinzel', serif; }
     /* ABOUT */
-
-    .card {
-        max-width: 1200px;
-        margin: auto;
-        padding: 45px;
-        border-radius: 24px;
-        background: var(--card);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255,255,255,.08);
-    }
-
-    .card p {
-        color: #ccc;
-        line-height: 1.8;
-    }
-
+    .card { max-width: 1200px; margin: auto; padding: 45px; border-radius: 24px; background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.08); }
+    .card p { color: #ccc; line-height: 1.8; }
     /* FEATURED GAME */
-
-    .featured {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 50px;
-        align-items: center;
-    }
-
-    .featured img {
-        width: 100%;
-        border-radius: 24px;
-    }
-
-    .featured h2 {
-        font-size: 3rem;
-        margin-bottom: 20px;
-    }
-
-    .featured p {
-        color: #cfcfcf;
-        line-height: 1.8;
-    }
-
+    .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .featured img { width: 100%; border-radius: 24px; }
+    .featured h2 { font-size: 3rem; margin-bottom: 20px; }
+    .featured p { color: #cfcfcf; line-height: 1.8; }
     /* GAMES */
-
-    .games-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-        gap: 30px;
-    }
-
-    .game-card {
-        background: var(--card);
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1px solid rgba(255,255,255,.08);
-        transition: .35s;
-    }
-
-    .game-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 0 40px rgba(52,255,139,.2);
-    }
-
-    .game-card img {
-        width: 100%;
-        height: 260px;
-        object-fit: cover;
-    }
-
-    .game-info {
-        padding: 25px;
-    }
-
-    .game-info h3 {
-        margin-bottom: 10px;
-        font-size: 1.6rem;
-    }
-
-    .game-info p {
-        color: #ccc;
-        margin-bottom: 8px;
-    }
-
-    .price {
-        color: var(--green);
-        font-size: 1.8rem;
-        font-weight: 700;
-    }
-
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px; }
+    .game-card { background: var(--card); border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); transition: .35s; }
+    .game-card:hover { transform: translateY(-10px); box-shadow: 0 0 40px rgba(52,255,139,.2); }
+    .game-card img { width: 100%; height: 260px; object-fit: cover; }
+    .game-info { padding: 25px; }
+    .game-info h3 { margin-bottom: 10px; font-size: 1.6rem; }
+    .game-info p { color: #ccc; margin-bottom: 8px; }
+    .price { color: var(--green); font-size: 1.8rem; font-weight: 700; }
     /* FOOTER */
-
-    footer {
-        text-align: center;
-        padding: 60px 20px;
-        border-top: 1px solid rgba(255,255,255,.08);
-    }
-
-    footer h2 {
-        margin-bottom: 10px;
-    }
-
-    footer p {
-        color: #aaa;
-        line-height: 1.8;
-    }
-
+    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(255,255,255,.08); }
+    footer h2 { margin-bottom: 10px; }
+    footer p { color: #aaa; line-height: 1.8; }
     /* RESPONSIVE */
-
     @media(max-width: 1050px) {
-        .banner {
-            padding: 0 18px;
-            gap: 15px;
-        }
-
-        .banner nav {
-            gap: 18px;
-        }
-
-        .coffee-btn {
-            padding: 11px 12px;
-            font-size: 12px;
-        }
+        .banner { padding: 0 18px; gap: 15px; }
+        .banner nav { gap: 18px; }
+        .coffee-btn { padding: 11px 12px; font-size: 12px; }
     }
-
     @media(max-width: 900px) {
-        .hero-content h1 {
-            font-size: 3.5rem;
-        }
-
-        .featured {
-            grid-template-columns: 1fr;
-        }
-
+        .hero-content h1 { font-size: 3.5rem; }
+        .featured { grid-template-columns: 1fr; }
+        .banner nav { gap: 15px; }
+        /* HAMBURGER BEHAVIOUR - MOBILE ONLY */
+        .hamburger { display: flex; }
+        .banner { flex-wrap: nowrap; }
         .banner nav {
-            gap: 15px;
+            position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+            margin-left: 0; flex-direction: column; align-items: stretch; gap: 0;
+            background: rgba(0,0,0,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 10px;
+            opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .3s;
         }
+        .banner nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .banner nav a { padding: 12px 14px; font-size: 14px; border-radius: 10px; }
+        .banner nav a:hover { background: rgba(52,255,139,.1); }
+        .banner nav .coffe-btn { justify-content: center; margin-top: 6px; }
     }
-
     @media(max-width: 650px) {
-        .banner {
-            top: 10px;
-            width: 96%;
-            min-height: 65px;
-            padding: 10px 12px;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .banner img {
-            width: 35px;
-            height: 35px;
-        }
-
-        .banner nav {
-            gap: 12px;
-            margin-left: auto;
-        }
-
-        .banner nav a {
-            font-size: 11px;
-        }
-
-        .coffee-btn {
-            padding: 9px 10px;
-            font-size: 11px;
-        }
-
-        .hero {
-            min-height: 600px;
-        }
-
-        .hero-content {
-            left: 6%;
-            right: 6%;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(2.3rem, 9vw, 3.5rem);
-        }
-
-        .hero-content p {
-            font-size: 1rem;
-        }
-
-        section:not(.hero) {
-            padding: 75px 6%;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-        }
-
-        .card {
-            padding: 25px;
-        }
-
-        .featured h2 {
-            font-size: 2.3rem;
-        }
+        .banner { top: 10px; width: 96%; min-height: 65px; padding: 10px 12px; gap: 12px; flex-wrap: nowrap; justify-content: space-between; }
+        .banner img { width: 35px; height: 35px; }
+        .banner nav { gap: 0; margin-left: 0; }
+        .banner nav a { font-size: 14px; }
+        .coffee-btn { padding: 9px 10px; font-size: 11px; }
+        .hero { min-height: 600px; }
+        .hero-content { left: 6%; right: 6%; }
+        .hero-content h1 { font-size: clamp(2.3rem, 9vw, 3.5rem); }
+        .hero-content p { font-size: 1rem; }
+        section:not(.hero) { padding: 75px 6%; }
+        .section-title { font-size: 2.2rem; }
+        .card { padding: 25px; }
+        .featured h2 { font-size: 2.3rem; }
     }
-
     @media(max-width: 420px) {
-        .banner {
-            gap: 8px;
-            padding: 10px;
-        }
-
-        .banner nav {
-            gap: 9px;
-        }
-
-        .banner nav a {
-            font-size: 10px;
-        }
-
-        .coffee-btn {
-            padding: 8px;
-            font-size: 10px;
-        }
+        .banner { gap: 8px; padding: 10px; }
+        .banner nav { gap: 0; }
+        .banner nav a { font-size: 14px; }
+        .coffee-btn { padding: 8px; font-size: 10px; }
     }
-
     /* STATS */
-
-.stats-grid{
-    max-width:1200px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:25px;
-}
-
-.stat-box{
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.08);
-    backdrop-filter:blur(20px);
-    -webkit-backdrop-filter:blur(20px);
-    border-radius:22px;
-    padding:35px;
-    text-align:center;
-    transition:.35s;
-}
-
-.stat-box:hover{
-    transform:translateY(-8px);
-    box-shadow:0 0 35px rgba(52,255,139,.2);
-}
-
-.stat-number{
-    font-size:3rem;
-    color:#34ff8b;
-    font-weight:700;
-    margin-bottom:10px;
-}
-
-.stat-label{
-    color:#cfcfcf;
-    font-size:1rem;
-    font-weight:600;
-}
+.stats-grid{ max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; }
+.stat-box{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-radius:22px; padding:35px; text-align:center; transition:.35s; }
+.stat-box:hover{ transform:translateY(-8px); box-shadow:0 0 35px rgba(52,255,139,.2); }
+.stat-number{ font-size:3rem; color:#34ff8b; font-weight:700; margin-bottom:10px; }
+.stat-label{ color:#cfcfcf; font-size:1rem; font-weight:600; }
 </style>
-
-
 </head>
-
 <body>
-
-```
 <!-- NAVBAR -->
-
 <div class="banner">
-
     <img src="logo.png" alt="UnrealPhobia Games logo">
-
-    <nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="mainNav">
         <a href="#about">About</a>
         <a href="#games">Games</a>
         <a href="#featured">Signal Green</a>
@@ -522,346 +150,133 @@
         <a href="article.html">Articles</a>
         <a href="story.html">Our Story</a>
     </nav>
-
-    
-
 </div>
-
 <!-- HERO -->
-
 <section class="hero">
-
     <div class="slider-banner">
         <img src="banner.png" class="active" alt="UnrealPhobia Games banner">
         <img src="banner2.png" alt="UnrealPhobia Games alternate banner">
     </div>
-
     <div class="hero-content">
-
-        <h1>
-            UNREALPHOBIA<br>
-            <span class="green">GAMES</span>
-        </h1>
-
-        <p style="font-style:italic;">
-            Crafting Psychological Horror Experiences
-        </p>
-
+        <h1>UNREALPHOBIA<br><span class="green">GAMES</span></h1>
+        <p style="font-style:italic;">Crafting Psychological Horror Experiences</p>
         <div class="hero-buttons">
-
-            <button
-                class="btn btn-primary"
-                onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
-                View Signal Green
-            </button>
-
-            <button
-                class="btn btn-secondary"
-                onclick="window.location.href='https://whatsapp.com/channel/0029VbE8kDX6buMPlIE0242O'">
-                Join WhatsApp Channel
-            </button>
-
+            <button class="btn btn-primary" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">View Signal Green</button>
+            <button class="btn btn-secondary" onclick="window.location.href='https://whatsapp.com/channel/0029VbE8kDX6buMPlIE0242O'">Join WhatsApp Channel</button>
         </div>
-
     </div>
-
 </section>
-
     <!-- STUDIO STATS -->
-
 <section id="stats">
-
-    <h2 class="section-title" style="text-align:center;">
-        Studio Stats
-    </h2>
-
+    <h2 class="section-title" style="text-align:center;">Studio Stats</h2>
     <div class="stats-grid">
-
-        <div class="stat-box">
-            <div class="stat-number">70K+</div>
-            <div class="stat-label">Players Reached</div>
-        </div>
-
-        <div class="stat-box">
-            <div class="stat-number">2</div>
-            <div class="stat-label">Games Developed</div>
-        </div>
-
-        <div class="stat-box">
-            <div class="stat-number">2026</div>
-            <div class="stat-label">Founded</div>
-        </div>
-
-        <div class="stat-box">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Nightmares Created</div>
-        </div>
-
+        <div class="stat-box"><div class="stat-number">70K+</div><div class="stat-label">Players Reached</div></div>
+        <div class="stat-box"><div class="stat-number">2</div><div class="stat-label">Games Developed</div></div>
+        <div class="stat-box"><div class="stat-number">2026</div><div class="stat-label">Founded</div></div>
+        <div class="stat-box"><div class="stat-number">∞</div><div class="stat-label">Nightmares Created</div></div>
     </div>
-
 </section>
-
 <!-- ABOUT -->
-
 <section id="about">
-
     <div class="card">
-
         <h2 class="section-title">About Us</h2>
-
-        <p>
-            <b>UnrealPhobia Games</b> is an independent game development
-            studio founded by <b>Aditya Singh</b> and co-founded by
-            <b>Devanshu Thapa</b> in India.
-
-            We specialize in creating immersive horror experiences,
-            psychological thrillers, and atmospheric story-driven games
-            that leave a lasting impact on players.
-
-            Our mission is to push indie horror beyond simple jump scares
-            by focusing on strong storytelling, memorable worlds, and
-            unique gameplay concepts such as <b>Signal Green</b>,
-            our upcoming psychological railway horror title.
-
-            From abandoned stations and forgotten legends to unexplained
-            mysteries, every UnrealPhobia Games project is designed to
-            make players question what is real and what should have
-            stayed buried.
-
-            Founded by passionate young developers, UnrealPhobia Games
-            continues to explore new ideas while building original
-            horror universes for players around the world.
-        </p>
-
+        <p><b>UnrealPhobia Games</b> is an independent game development studio founded by <b>Aditya Singh</b> and co-founded by <b>Devanshu Thapa</b> in India. We specialize in creating immersive horror experiences, psychological thrillers, and atmospheric story-driven games that leave a lasting impact on players. Our mission is to push indie horror beyond simple jump scares by focusing on strong storytelling, memorable worlds, and unique gameplay concepts such as <b>Signal Green</b>, our upcoming psychological railway horror title. From abandoned stations and forgotten legends to unexplained mysteries, every UnrealPhobia Games project is designed to make players question what is real and what should have stayed buried. Founded by passionate young developers, UnrealPhobia Games continues to explore new ideas while building original horror universes for players around the world.</p>
     </div>
-
 </section>
-
 <!-- FEATURED GAME -->
-
 <section id="featured">
-
     <div class="featured">
-
         <img src="cart1.jpg" alt="Signal Green game artwork">
-
         <div>
-
             <h2>Signal Green</h2>
-
-            <p>
-                Kohaku こはく, 2001, 
-
-                located 108 KM away from Tokyo 東京,
-
-                At 2:13 AM at night, a train arrives,
-
-                nobody knows from where it comes, nobody know where it goes
-
-                <span style="color:#34ff8b;font-weight:700;">
-                    Keep the signal green.
-                </span>
-
-                Do not stop the train.
-            </p>
-
+            <p>Kohaku こはく, 2001, located 108 KM away from Tokyo 東京, At 2:13 AM at night, a train arrives, nobody knows from where it comes, nobody know where it goes <span style="color:#34ff8b;font-weight:700;">Keep the signal green.</span> Do not stop the train.</p>
             <br>
-
-            <button
-                class="btn btn-primary"
-                onclick="window.location.href='https://pre-book-signalgreen.onrender.com'">
-                Pre-Book Now
-            </button>
-
+            <button class="btn btn-primary" onclick="window.location.href='https://pre-book-signalgreen.onrender.com'">Pre-Book Now</button>
         </div>
-
     </div>
-
 </section>
-
 <!-- GAMES -->
-
 <section id="games">
-
-    <h2 class="section-title" style="text-align:center;">
-        Games
-    </h2>
-
+    <h2 class="section-title" style="text-align:center;">Games</h2>
     <div class="games-grid">
-
         <div class="game-card">
-
             <img src="cart1.jpg" alt="Signal Green">
-
-            <div class="game-info">
-
-                <h3>Signal Green</h3>
-
-                <p>Psychological Railway Horror</p>
-
-                <p>Engine: Unity 6</p>
-
-                <p class="price">₹399</p>
-
-                <button
-                    class="btn btn-primary"
-                    onclick="window.location.href='https://pre-book-signalgreen.onrender.com'">
-                    Pre-Book Now
-                </button>
-
-            </div>
-
+            <div class="game-info"><h3>Signal Green</h3><p>Psychological Railway Horror</p><p>Engine: Unity 6</p><p class="price">₹399</p><button class="btn btn-primary" onclick="window.location.href='https://pre-book-signalgreen.onrender.com'">Pre-Book Now</button></div>
         </div>
-
         <div class="game-card">
-
             <img src="cart2.png" alt="Sannata">
-
-            <div class="game-info">
-
-                <h3>Sannata</h3>
-
-                <p>Horror Experience</p>
-
-                <p>Engine: Unity</p>
-
-                <p class="price">FREE</p>
-
-                <button
-                    class="btn btn-primary"
-                    onclick="window.location.href='sannata.html'">
-                    Install Now
-                </button>
-
-            </div>
-
-
-</div>
-
-
-          <div class="game-card">
-
-    <img src="poster.png" alt="DeadEnd">
-
-    <div class="game-info">
-
-        <h3>DeadEnd</h3>
-
-        <p>Open World Crime Drama</p>
-
-        <p>Location: Orrora City</p>
-
-        <p>Engine: Unity 6</p>
-
-        <p class="price">₹500</p>
-
-        <button
-            class="btn btn-primary"
-            onclick="window.location.href='deadend.html'">
-
-            Wishlist Now
-
-        </button>
-
-    </div>
+            <div class="game-info"><h3>Sannata</h3><p>Horror Experience</p><p>Engine: Unity</p><p class="price">FREE</p><button class="btn btn-primary" onclick="window.location.href='sannata.html'">Install Now</button></div>
         </div>
-
+          <div class="game-card">
+    <img src="poster.png" alt="DeadEnd">
+    <div class="game-info"><h3>DeadEnd</h3><p>Open World Crime Drama</p><p>Location: Orrora City</p><p>Engine: Unity 6</p><p class="price">₹500</p><button class="btn btn-primary" onclick="window.location.href='deadend.html'">Wishlist Now</button></div>
+        </div>
     </div>
-
 </section>
-
 <!-- SUPPORT -->
-
 <section id="support">
-
     <div class="card">
-
         <h2 class="section-title">Support Indie Horror</h2>
-
-        <p>
-            Independent games are built with passion, creativity,
-            and countless hours of hard work. Thank you for supporting
-            UnrealPhobia Games and our journey to create original
-            horror experiences.
-        </p>
-
+        <p>Independent games are built with passion, creativity, and countless hours of hard work. Thank you for supporting UnrealPhobia Games and our journey to create original horror experiences.</p>
         <br>
-
-        <a onclick="window.location.href='coffe.html'" class="coffee-btn">
-            ☕ Buy Us a Coffee
-        </a>
-
+        <a onclick="window.location.href='coffe.html'" class="coffee-btn">☕ Buy Us a Coffee</a>
     </div>
-
-    
     <br><br><br>
-
     <div class="card">
      <h1 class="section-title">Set your career at UnrealPhobia Games</h1>
-
-     <p>If you also want to be an part of UnrealPhobia Games, so let's set you career here, here you will not get paid but you will get hands-on experience, and a better portfolio</p>  
-
+     <p>If you also want to be an part of UnrealPhobia Games, so let's set you career here, here you will not get paid but you will get hands-on experience, and a better portfolio</p>
         <br>
-
         <button class="coffee-btn" onclick="window.location.href='carrer.html'">Set a Career</button>
-        
     </div>
-
     <br><br><br>
-
     <div class="card">
-
     <h1>Latest Articles</h1>
-        
         <br>
-        
     <p>View our Latest News Articles on our official article page now!</p>
-        
         <br>
-
     <button class="coffee-btn" onclick="window.location.href='article.html'">View Now</button>
-        
     </div>
-
 </section>
-
-
     <br><br><br>
-
 <!-- FOOTER -->
-
 <footer>
-
     <h2>UnrealPhobia Games</h2>
-
-    <p>
-        Crafting nightmares one train at a time.
-    </p>
-
-    <p>
-        © 2026 UnrealPhobia Games. All Rights Reserved.
-    </p>
-
+    <p>Crafting nightmares one train at a time.</p>
+    <p>© 2026 UnrealPhobia Games. All Rights Reserved.</p>
 </footer>
-
 <!-- HERO SLIDER SCRIPT -->
-
 <script>
     const slides = document.querySelectorAll('.slider-banner img');
-
     let currentIndex = 0;
-
     if (slides.length > 1) {
         setInterval(() => {
             slides[currentIndex].classList.remove('active');
-
             currentIndex = (currentIndex + 1) % slides.length;
-
             slides[currentIndex].classList.add('active');
         }, 5000);
     }
+    // HAMBURGER - ADDED ONLY FOR MOBILE
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        hamburgerBtn.classList.toggle('active', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('open');
+            hamburgerBtn.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.banner') && mainNav.classList.contains('open')) {
+            mainNav.classList.remove('open');
+            hamburgerBtn.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
 </script>
-
-
 </body>
 </html>
