@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d0e" />
+  <title>The House That Breathes | Coming January 1, 2027</title>
+  <meta name="description" content="The House That Breathes, a psychological horror experience by UnrealPhobia Games. Coming January 1, 2027." />
+  <style>
+    :root{color-scheme:dark;--bg:#090d0e;--text:#f2f2ea;--muted:#a6ada9;--accent:#be3b32;--line:rgba(255,255,255,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}button,input{font:inherit}
+    .shell{width:min(1160px,calc(100% - 40px));margin:auto}header{height:76px;display:flex;justify-content:space-between;align-items:center;gap:15px}a{color:inherit;text-decoration:none}
+    .brand{font-weight:900;letter-spacing:.17em;font-size:13px}.brand span{color:var(--accent)}nav{display:flex;align-items:center;gap:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d4d8d4}nav a:hover{color:#fff}
+    .navbtn,.btn{border:1px solid #c95048;border-radius:3px;background:#a92e29;color:white;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}.navbtn{padding:12px 17px}.btn{padding:17px 25px}.btn:hover,.navbtn:hover{background:#d0473b;transform:translateY(-1px)}.btn.secondary{background:transparent;border-color:#87908b}.btn.secondary:hover{background:#ffffff12}
+    .hero{min-height:610px;position:relative;display:flex;align-items:center;overflow:hidden;background:#111a1b}.art{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(5,9,10,.98) 0%,rgba(5,9,10,.86) 37%,rgba(5,9,10,.15) 78%),linear-gradient(0deg,#090d0e 0%,transparent 30%),url('house.webp');background-position:center,center,center;background-size:cover;filter:saturate(.72)}
+    .grain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,#00000008 4px);opacity:.6}.hero-inner{position:relative;z-index:1;padding:70px 0;max-width:1050px}.kicker{font-size:12px;color:#e7afa6;letter-spacing:.29em;text-transform:uppercase;font-weight:800;margin-bottom:25px}h1{font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;font-size:clamp(48px,7.5vw,100px);line-height:.94;letter-spacing:-.035em;margin:0 0 26px;text-shadow:0 4px 30px #0009}h1 em{font-weight:400;font-style:normal;color:#c84c43}.intro{max-width:510px;font-size:17px;line-height:1.75;color:#c6cac6;margin-bottom:30px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.pill{display:inline-block;margin-top:26px;color:#b4b8b4;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+    .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e1314}.band .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:25px 0}.datum .label{display:block;color:#868f8a;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}.datum strong{font-size:15px}
+    section.content{padding:86px 0}.eyebrow{color:#bd4c44;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:bold}.section-title{font-family:Georgia,serif;font-size:clamp(34px,5vw,56px);margin:12px 0 18px}.copy{max-width:710px;color:#aeb5b0;line-height:1.9}.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:650px;margin:30px 0}.unit{border:1px solid var(--line);background:#141a1b;padding:22px 10px;text-align:center}.unit b{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);font-weight:400;display:block}.unit small{font-size:10px;letter-spacing:.15em;color:#9ca5a0;text-transform:uppercase}.note{font-size:13px;color:#9ba39e}
+    .signup{max-width:730px;border:1px solid #493431;background:linear-gradient(140deg,#201918,#101516);padding:clamp(22px,4vw,44px)}label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;margin:23px 0 9px}input{display:block;width:100%;padding:15px;border:1px solid #5b605c;border-radius:3px;color:#fff;background:#0a1011;outline:none}input:focus-visible{border-color:#e36c60;box-shadow:0 0 0 3px #c94c442f}.form-actions{margin-top:24px}.message{margin-top:16px;color:#b9d7ba;line-height:1.7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.minor{font-size:12px;color:#9da6a1;line-height:1.7}footer{border-top:1px solid var(--line);padding:29px 0;color:#8e9891;font-size:12px}.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    @media(max-width:650px){header{height:68px}nav a:not(.navbtn){display:none}.brand{font-size:11px}.navbtn{font-size:11px;padding:10px}.hero{min-height:580px}.art{background-image:linear-gradient(90deg,#080d0deb,#080d0eab),linear-gradient(0deg,#090d0e 0%,transparent 40%),url('house.webp')}.band .shell{display:grid;grid-template-columns:1fr 1fr}.intro{font-size:15px}.countdown{gap:6px}.unit{padding:17px 4px}.shell{width:min(100% - 28px,1160px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.navbtn{transition:none}}
+  </style>
+</head>
+<body>
+<header class="shell"><a href="#top" class="brand">UNREAL<span>PHOBIA</span> GAMES</a><nav aria-label="Main navigation"><a href="#story">The Story</a><a href="#release">Release</a><a href="#interest" class="navbtn">Pre-order Updates</a></nav></header>
+<main id="top">
+  <section class="hero" aria-label="The House That Breathes game announcement"><div class="art" role="img" aria-label="Game poster loaded from house.webp"></div><div class="grain"></div><div class="shell hero-inner"><div class="kicker">A psychological horror experience</div><h1>THE HOUSE<br>THAT <em>BREATHES</em></h1><p class="intro">Some doors should remain closed. Return to the place you once called home, where memories shift, silence whispers, and guilt refuses to stay buried.</p><div class="hero-actions"><a href="#interest" class="btn">Pre-order Updates</a><a href="#story" class="btn secondary">Discover the Story</a></div><span class="pill">Coming January 01, 2027 · Windows PC</span></div></section>
+  <div class="band"><div class="shell"><div class="datum"><span class="label">Release Date</span><strong>01 Jan 2027</strong></div><div class="datum"><span class="label">Platform</span><strong>Windows PC</strong></div><div class="datum"><span class="label">Genre</span><strong>Psychological Horror</strong></div><div class="datum"><span class="label">Developer</span><strong>UnrealPhobia Games</strong></div></div></div>
+  <section id="story" class="content shell"><div class="eyebrow">Behind the walls</div><h2 class="section-title">The past is never quiet.</h2><p class="copy">Alexander Phantro returns to his childhood home, hoping to confront what he left behind. But the house seems to remember things differently. Explore its unsettling rooms, uncover pieces of a fractured family history, and face the weight of choices that cannot be undone.</p></section>
+  <section id="release" class="content shell" style="padding-top:12px"><div class="eyebrow">The countdown begins</div><h2 class="section-title">It awakens January 1.</h2><div class="countdown" aria-label="Time until planned release"><div class="unit"><b id="days">--</b><small>Days</small></div><div class="unit"><b id="hours">--</b><small>Hours</small></div><div class="unit"><b id="minutes">--</b><small>Minutes</small></div><div class="unit"><b id="seconds">--</b><small>Seconds</small></div></div><p id="count-status" class="note" aria-live="polite">Planned launch: January 1, 2027, midnight IST.</p><button type="button" class="btn" id="enable-notify" style="margin-top:12px">Enable Launch Notification</button> <button type="button" class="btn secondary" id="test-notify" style="margin-top:12px">Test Notification</button><p id="notify-status" class="note" aria-live="polite">Pin this page if you like, then allow notifications. The page must stay loaded for its scheduled reminder.</p></section>
+  <section id="interest" class="content shell" style="padding-top:12px"><div class="signup"><div class="eyebrow">Be first at the door</div><h2 class="section-title">Pre-order interest</h2><p class="copy">Interested in reserving the game? Create a pre-order inquiry you can copy and send to UnrealPhobia Games once an official contact or checkout is announced.</p><form id="interest-form"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Enter your name" required /><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required /><div class="form-actions"><button type="submit" class="btn">Prepare Inquiry</button></div></form><div id="form-result" class="message" aria-live="polite"></div><p class="minor">This page is a promotional prototype. It does not collect sign-ups, accept payments, reserve copies, or send emails. Pre-order pricing and checkout are not announced yet.</p></div></section>
+</main>
+<footer><div class="shell footer-row"><span>© <span id="year">2026</span> UnrealPhobia Games</span><span>The House That Breathes · Coming January 1, 2027</span></div></footer>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  $('year').textContent=String(new Date().getFullYear());
+  // Midnight January 1, 2027 in India (UTC+05:30).
+  const release = Date.parse('2027-01-01T00:00:00+05:30');
+  const notifyButton=$('enable-notify');
+  let launchAlertSent=false;
+  function sendNotification(test=false){
+    if(!('Notification' in window)||Notification.permission!=='granted')return false;
+    try{
+      const n=new Notification('The House That Breathes',{
+        body:test?'Test successful! Launch reminder is enabled.':'The planned release date has arrived! Check UnrealPhobia Games for availability.',
+        icon:'house.webp',tag:test?'thtb-test':'thtb-release'
+      });
+      n.onclick=()=>{window.focus();n.close();};
+      return true;
+    }catch{return false;}
+  }
+  function setNotificationState(message){$('notify-status').textContent=message;}
+  notifyButton.addEventListener('click',async()=>{
+    if(!('Notification' in window)||!window.isSecureContext){setNotificationState('Notifications require a supported browser and HTTPS or localhost. Upload this site to an HTTPS host first.');return;}
+    let permission=Notification.permission;
+    if(permission==='default')permission=await Notification.requestPermission();
+    if(permission==='granted'){
+      try{localStorage.setItem('thtb-notify','yes');}catch{}
+      setNotificationState('Notifications enabled. Keep this page loaded; pinning the tab alone cannot schedule a background alert.');
+      notifyButton.textContent='Notifications Enabled';
+      if(Date.now()>=release&&!launchAlertSent){launchAlertSent=sendNotification();}
+    }else setNotificationState('Notifications were not allowed. Enable them in your browser site settings if you change your mind.');
+  });
+  $('test-notify').addEventListener('click',()=>{
+    if(sendNotification(true))setNotificationState('Test notification sent. Keep the tab loaded for the launch reminder.');
+    else setNotificationState('First click Enable Launch Notification and allow browser notifications on HTTPS or localhost.');
+  });
+  if('Notification' in window && Notification.permission==='granted'){
+    try{if(localStorage.getItem('thtb-notify')==='yes'){notifyButton.textContent='Notifications Enabled';setNotificationState('Notifications enabled for this browser. Keep this page loaded for the launch reminder.');}}catch{}
+  }
+  function updateCountdown(){
+    let remaining=Math.max(0,Math.floor((release-Date.now())/1000));
+    if(remaining===0){if(!launchAlertSent && 'Notification' in window && Notification.permission==='granted'){try{if(localStorage.getItem('thtb-notify')==='yes')launchAlertSent=sendNotification();}catch{}}$('days').textContent='00';$('hours').textContent='00';$('minutes').textContent='00';$('seconds').textContent='00';$('count-status').textContent='The planned release date has arrived. Check official studio channels for availability.';return;}
+    const days=Math.floor(remaining/86400);remaining%=86400;
+    const hours=Math.floor(remaining/3600);remaining%=3600;
+    const minutes=Math.floor(remaining/60);const seconds=remaining%60;
+    $('days').textContent=String(days).padStart(2,'0');$('hours').textContent=String(hours).padStart(2,'0');$('minutes').textContent=String(minutes).padStart(2,'0');$('seconds').textContent=String(seconds).padStart(2,'0');
+  }
+  updateCountdown();setInterval(updateCountdown,1000);
+  $('interest-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!this.reportValidity())return;
+    const name=$('name').value.trim();const email=$('email').value.trim();
+    if(!name||!email){$('form-result').textContent='Please provide your name and email.';return;}
+    const text=`Pre-order interest: The House That Breathes\nName: ${name}\nEmail: ${email}\nI would like to receive official pre-order details when available.`;
+    const area=$('form-result');area.textContent='Your inquiry is ready (not submitted):\n\n'+text;
+    const copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='btn secondary';copyBtn.style.marginTop='14px';copyBtn.textContent='Copy Inquiry';
+    copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);copyBtn.textContent='Copied!';}catch{copyBtn.textContent='Select the text above to copy it.';}});
+    area.appendChild(document.createElement('br'));area.appendChild(copyBtn);
+  });
+})();
+</script>
+</body>
+</html>
